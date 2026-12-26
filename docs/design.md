@@ -41,14 +41,14 @@
 ## IPv6
 
 - The VPC requests an IPv6 range from AWS (a `/56`)
-- Every subnet gets a `/64`, computed with `cidrsubnet(<VPC IPv6 range>, 8, <IPv6 #>)`
+- Only public subnets receive an IPv6 /64 (today sn-web-A; sn-web-B in the future architecture), because the database only needs private IPv4 to communicate with the WordPress server (EC2). Since IPv6 is not used internally, there is no point in allocating it, and leaving it out reduces the attack surface.
 - IPv6 # of a subnet = third octet of its IPv4 subnet (`10.16.2.0/24` → `2`), see the tables above
-- The public route table carries `::/0` → internet gateway, next to `0.0.0.0/0`. It needs an IPv6 range on both the VPC and the subnets
+- The public route table carries `::/0` → internet gateway, next to `0.0.0.0/0`. It needs an IPv6 range on both the VPC and the public subnet
 
-In the subnet resource, for example for `sn-db-A`:
+In the subnet resource, for example for `sn-web-A`:
 
 ```hcl
-ipv6_cidr_block = cidrsubnet(aws_vpc.main.ipv6_cidr_block, 8, 2)
+ipv6_cidr_block = cidrsubnet(aws_vpc.main.ipv6_cidr_block, 8, 0)
 ```
 
 ## RDS
@@ -109,3 +109,20 @@ Outputs already decided:
 ## Notes
 
 - The VPC has no entry point: traffic goes straight to the IP of the machine
+
+## Naming convention
+
+Two different names, two rules:
+
+- **Terraform local name:** descriptive noun, `_` separated, without repeating the resource type ([HashiCorp style guide](https://developer.hashicorp.com/terraform/language/style)). `main` when there is only one of a type.
+- **AWS `Name` tag:** `project-type-role-az`, so resources are easy to find in the console.
+
+| Local name                          | `Name` tag     |
+| ----------------------------------- | -------------- |
+| `aws_vpc.main`                      | `wp-vpc`       |
+| `aws_internet_gateway.main`         | `wp-igw`       |
+| `aws_route_table.public`            | `wp-rt-public` |
+| `aws_route_table_association.web_a` | (no tags)      |
+| `aws_subnet.web_a`                  | `wp-sn-web-a`  |
+| `aws_subnet.db_a`                   | `wp-sn-db-a`   |
+| `aws_subnet.db_b`                   | `wp-sn-db-b`   |

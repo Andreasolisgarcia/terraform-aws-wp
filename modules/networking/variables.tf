@@ -10,43 +10,43 @@ variable "vpc_cidr" {
   default     = "10.16.0.0/21"
 }
 
-variable "sn_web_a" {
+variable "web_a_name" {
   description = "public subnet name in AZ A"
   type        = string
-  default     = "sn-web-A"
+  default     = "wp-sn-web-a"
 }
 
-variable "sn_web_a_cidr" {
+variable "web_a_cidr" {
   description = "IPV4 CIDR for sn-web-A"
   type        = string
   default     = "10.16.0.0/24"
 }
 
 
-variable "sn_web_a_ipv6_num" {
+variable "web_a_ipv6_num" {
   description = "IPv6 subnet number of sn-web-A"
   type        = number
   default     = 0
 }
 
 
-variable "sn_db_a" {
+variable "db_a_name" {
   description = "private subnet name of db in AZ A"
-  default     = "sn-db-A"
+  default     = "wp-sn-db-a"
 }
 
-variable "sn_db_a_cidr" {
+variable "db_a_cidr" {
   description = "IPV4 CIDR block of sn-db-A"
   type        = string
   default     = "10.16.2.0/24"
 }
 
-variable "sn_db_b" {
+variable "db_b_name" {
   description = "private subnet name for db in AZ B"
-  default     = "sn-db-B"
+  default     = "wp-sn-db-b"
 }
 
-variable "sn_db_b_cidr" {
+variable "db_b_cidr" {
   description = "IPV4 CIDR block of sn-db-B"
   type        = string
   default     = "10.16.6.0/24"

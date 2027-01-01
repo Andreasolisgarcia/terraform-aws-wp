@@ -17,3 +17,12 @@ module "ebs" {
   ec2_id = module.ec2.ec2_wp_id
   ec2_az = module.ec2.ec2_wp_az
 }
+
+module "rds" {
+  source  = "./modules/rds"
+  sn_ids  = module.networking.sn_db_ids
+  sg_id   = module.networking.sg_db_id
+  db_name = var.cred_db_name
+  db_user = var.cred_db_user
+  db_pwd  = var.cred_db_pwd
+}
